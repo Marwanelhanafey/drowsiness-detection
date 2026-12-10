@@ -10,6 +10,15 @@ The project contains the complete pipeline:
    - an improved **MediaPipe Face Mesh** version with time-based alerting and prediction smoothing (`real_time_mediapipe.py`)
 3. A **pre-trained model** (`eye_state_model.h5`, ~1.8 MB) so the detectors can be run right away without retraining.
 
+It was built as a mini project in the **Artificial Intelligence for Smart Sensors and Actuators** programme at the **Deggendorf Institute of Technology (DIT)**. The project's [IEEE-style report](docs/IEEE_Report_Eye_State_and_Drowsiness_Detection.pdf) and [presentation](docs/Presentation_Eye_State_and_Drowsiness_Detection.pdf) are in the [`docs/`](docs) folder.
+
+<p align="center">
+  <img src="docs/images/demo.gif" alt="Live demo: eyes are tracked and classified as open or closed in real time" width="560">
+  <br><em>Live demo: both eyes are tracked and classified in real time (<a href="docs/demo.mp4">MP4 version</a>)</em>
+</p>
+
+**Results at a glance:** ~**96 %** eye-state classification accuracy · real-time webcam processing · alert when the eyes stay closed
+
 ---
 
 ## Table of Contents
@@ -22,11 +31,14 @@ The project contains the complete pipeline:
 - [Detector 2 – MediaPipe Face Mesh](#detector-2--mediapipe-face-mesh-real_time_mediapipepy)
 - [Installation](#installation)
 - [Usage](#usage)
+- [Results](#results)
 - [Dataset](#dataset)
 - [Configuration / Tuning](#configuration--tuning)
 - [Known Limitations](#known-limitations)
 - [Possible Improvements](#possible-improvements)
 - [Tech Stack](#tech-stack)
+- [Documentation](#documentation)
+- [Team](#team)
 
 ---
 
@@ -66,6 +78,12 @@ drowsiness-detection/
 ├── utils.py                  # preprocess_eye(): shared preprocessing for training/inference consistency
 ├── eye_state_model.h5        # Pre-trained Keras model (eye open / closed)
 ├── requirements.txt          # Python dependencies
+├── docs/
+│   ├── IEEE_Report_Eye_State_and_Drowsiness_Detection.pdf    # Project report (IEEE conference format)
+│   ├── Presentation_Eye_State_and_Drowsiness_Detection.pdf   # Slides (PDF)
+│   ├── Presentation_Eye_State_and_Drowsiness_Detection.pptx  # Slides (PowerPoint, with embedded demo video)
+│   ├── demo.mp4                                              # Live demo recording
+│   └── images/                                               # Figures used in this README
 └── dataset/                  # (not included – see "Dataset")
     ├── train/
     │   ├── closed/
@@ -210,6 +228,32 @@ python real_time_detection.py
 
 ---
 
+## Results
+
+The numbers and figures below come from the project report ([`docs/IEEE_Report_…pdf`](docs/IEEE_Report_Eye_State_and_Drowsiness_Detection.pdf)).
+
+| Metric | Value |
+|--------|-------|
+| Eye-state classification accuracy | **≈ 96 %** (report: 95–96 %) |
+| Real-time pipeline | detection → classification → alert, validated live on a webcam |
+
+**Training and validation accuracy** (the report's run, 20 epochs): validation accuracy levels off at ≈ 96 % after about 6 epochs, while training accuracy keeps rising to ≈ 99 %.
+
+<p align="center">
+  <img src="docs/images/accuracy_curve.png" alt="Training and validation accuracy curve" width="520">
+</p>
+
+**Real-time detection**
+
+| Eyes open | Eyes closed | Drowsiness alert |
+|:---:|:---:|:---:|
+| <img src="docs/images/eyes_open.png" alt="Eyes detected as open (green boxes)" width="260"> | <img src="docs/images/eyes_closed.png" alt="Eyes detected as closed (red boxes)" width="260"> | <img src="docs/images/drowsiness_alert.png" alt="DROWSINESS ALERT with red border" width="260"> |
+| Both eyes are classified as **open** (green) | Both eyes are classified as **closed** (red), and the counter starts | After enough closed frames: **DROWSINESS ALERT!** with a red border |
+
+> **Note:** for these demo recordings the report used a closed-frame threshold of **5** for testing; it recommends **15–25 frames** in real use (≈ 2.5 s at 10 FPS). The code in this repo uses `THRESHOLD = 15` (Haar version) and a time-based **3 s** limit (MediaPipe version). The report's model was trained for 20 epochs; `train_model.py` is currently set to 30.
+
+---
+
 ## Dataset
 
 The model was trained on the eye classes of the **[Drowsiness_dataset](https://www.kaggle.com/datasets/dheerajperumandla/drowsiness-dataset)** by **Dheeraj Perumandla** on Kaggle.
@@ -231,6 +275,8 @@ The images are **not included** in this repository. They belong to the original 
 3. The `yawn` and `no_yawn` folders are not needed.
 
 Any other binary eye-state dataset with the same folder structure will also work, for example the **MRL Eye Dataset**.
+
+> **Note on the report:** the report and slides name the [MRL Eye Dataset](https://www.kaggle.com/datasets/imadeddinedjerarda/mrl-eye-dataset) as the data source. The images used to train the model in this repository, however, are the `Closed`/`Open` classes of the Drowsiness_dataset above (726 + 726 images).
 
 > **Note:** `train_model.py` uses only `dataset/train/` and creates its own 80/20 train/test split. The separate `dataset/test/` folder can be used for an extra, fully independent evaluation.
 
@@ -283,6 +329,17 @@ Any other binary eye-state dataset with the same folder structure will also work
 
 ---
 
+## Documentation
+
+| Document | Description |
+|----------|-------------|
+| 📄 [IEEE report (PDF)](docs/IEEE_Report_Eye_State_and_Drowsiness_Detection.pdf) | *Eye State and Drowsiness Detection Using Deep Learning*: the full write-up covering motivation, related work, objectives, methodology, system design, results, limitations and future work |
+| 📊 [Presentation (PDF)](docs/Presentation_Eye_State_and_Drowsiness_Detection.pdf) | 14-slide project presentation (opens in the browser) |
+| 📊 [Presentation (PPTX)](docs/Presentation_Eye_State_and_Drowsiness_Detection.pptx) | Original slides, including the embedded demo video |
+| 🎬 [Demo video (MP4)](docs/demo.mp4) | Short recording of the live detector |
+
+---
+
 ## Acknowledgements
 
 - **Dataset:** [Drowsiness_dataset](https://www.kaggle.com/datasets/dheerajperumandla/drowsiness-dataset) by **Dheeraj Perumandla** (Kaggle), whose `Closed` and `Open` eye classes were used to train the model.
@@ -290,6 +347,11 @@ Any other binary eye-state dataset with the same folder structure will also work
 
 ---
 
-## Author
+## Team
 
-**Marwan Elhanafy** · GitHub: [@Marwanelhanafey](https://github.com/Marwanelhanafey)
+A mini project by students of the **Department of Artificial Intelligence for Smart Sensors and Actuators**, **Deggendorf Institute of Technology (DIT)**:
+
+- **Zeyad Magdy Elshamy**
+- **Marwan El Hanafy** · GitHub: [@Marwanelhanafey](https://github.com/Marwanelhanafey)
+- **Youssef Abdelsamad**
+- **Omar Diaa**
