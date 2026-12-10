@@ -279,6 +279,14 @@ Any other binary eye-state dataset with the same folder structure will also work
 - **OpenCV**: video capture, Haar cascades, image processing, visualisation
 - **MediaPipe Face Mesh**: facial landmark tracking
 - **NumPy**, **scikit-learn** (data split and metrics), **Matplotlib** (training curves)
+- **Dataset:** [Kaggle Drowsiness_dataset](https://www.kaggle.com/datasets/dheerajperumandla/drowsiness-dataset) (Open / Closed eye classes)
+
+---
+
+## Acknowledgements
+
+- **Dataset:** [Drowsiness_dataset](https://www.kaggle.com/datasets/dheerajperumandla/drowsiness-dataset) by **Dheeraj Perumandla** (Kaggle), whose `Closed` and `Open` eye classes were used to train the model.
+- **Libraries:** [TensorFlow/Keras](https://www.tensorflow.org/), [OpenCV](https://opencv.org/) and [MediaPipe](https://github.com/google-ai-edge/mediapipe).
 
 ---
 
