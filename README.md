@@ -212,14 +212,25 @@ python real_time_detection.py
 
 ## Dataset
 
-The image dataset is **not included** in this repository because of its size (~60 MB) and because it comes from a third party. The model was trained on a public open/closed eye image dataset with this layout:
+The model was trained on the eye classes of the **[Drowsiness_dataset](https://www.kaggle.com/datasets/dheerajperumandla/drowsiness-dataset)** by **Dheeraj Perumandla** on Kaggle.
+
+The original dataset has four classes: `Closed` (726), `Open` (726), `yawn` (725) and `no_yawn` (723). This project uses only the two eye classes, **Closed** and **Open**, 1,452 images in total, split like this:
 
 | Split | `closed/` | `open/` |
 |-------|----------:|--------:|
 | `train` | 350 | 280 |
 | `test`  | 376 | 446 |
+| **Total** | **726** | **726** |
 
-Any binary eye-state dataset with the same folder structure will work, for example the **MRL Eye Dataset** or the open/closed eye classes of the Kaggle drowsiness datasets.
+The images are **not included** in this repository. They belong to the original author, and you can download them from Kaggle.
+
+**To set up the dataset:**
+
+1. Download the dataset from the Kaggle link above.
+2. Copy the images from `train/Closed` into `dataset/train/closed/` (and optionally `dataset/test/closed/`), and the images from `train/Open` into `dataset/train/open/` (and optionally `dataset/test/open/`).
+3. The `yawn` and `no_yawn` folders are not needed.
+
+Any other binary eye-state dataset with the same folder structure will also work, for example the **MRL Eye Dataset**.
 
 > **Note:** `train_model.py` uses only `dataset/train/` and creates its own 80/20 train/test split. The separate `dataset/test/` folder can be used for an extra, fully independent evaluation.
 
