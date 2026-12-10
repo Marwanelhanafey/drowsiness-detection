@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+
+# Dataset (download separately – see README)
+dataset/**/*.jpg
+dataset/**/*.jpeg
+dataset/**/*.png
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
